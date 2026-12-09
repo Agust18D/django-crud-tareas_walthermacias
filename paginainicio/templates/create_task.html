@@ -5,12 +5,16 @@
     <div class="row">
         <div class="col-md-4 offset-md-4 mt-5">
             <form action="/tasks/create/" method="POST" class="card card-body">
-                <h1>Create task</h1>
-                {{error}}
+                <h1 class="text-center">Crear tarea</h1>
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error }}
+                </div>
+                {% endif %}
                 {% csrf_token %}
-                {{form}}
+                {{ form.as_p }}
                 <button class="btn btn-primary mt-3">
-                    Save
+                    Guardar
                 </button>
             </form>
         </div>

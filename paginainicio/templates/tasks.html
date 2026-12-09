@@ -18,8 +18,14 @@
                         <p>{{task.user.username}}</p>
                     </header>
                     <p>{{task.description}}</p>
-                    <p>{{task.datecompleted|date:'M j Y:i'}}</p>
+                    {% if task.datecompleted %}
+                    <p class="text-muted mb-0">Completada el: {{task.datecompleted|date:'d/m/Y H:i'}}</p>
+                    {% endif %}
                 </a>
+                {% empty %}
+                <li class="list-group-item text-center text-muted">
+                    No hay tareas registradas en esta sección.
+                </li>
                 {% endfor %}
             </ul>
         </div>

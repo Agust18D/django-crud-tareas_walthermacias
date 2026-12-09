@@ -6,13 +6,17 @@
         <div class="col-md-4 offset-md-4 mt-5">
             <h1 class="text-secondary">{{task.title}}</h1>
 
-            {{error}}
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+            {% endif %}
 
             <form method="POST">
                 {% csrf_token %}
                 {{form.as_p}}
                 <button class="btn btn-primary">
-                    Update
+                    Actualizar
                 </button>
             </form>
 
@@ -20,14 +24,14 @@
                 <form action="{% url 'complete_task' task.id %}" method="POST">
                     {% csrf_token %}
                     <button class="btn btn-secondary">
-                        Complete
+                        Completar
                     </button>
                 </form>
 
                 <form action="{% url 'delete_task' task.id %}" method="POST" class="ms-2">
                     {% csrf_token %}
                     <button class="btn btn-danger">
-                        Delete
+                        Eliminar
                     </button>
                 </form>
             </div>
